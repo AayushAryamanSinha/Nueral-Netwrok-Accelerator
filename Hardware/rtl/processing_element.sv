@@ -35,7 +35,4 @@ module processing_element #(parameter int DATA_WIDTH = 8, parameter int ACC_WIDT
         end 
 
     end
-
-
-
-endmodule
+endmodule 
