@@ -12,7 +12,8 @@ module processing_element #(parameter int DATA_WIDTH = 8, parameter int ACC_WIDT
     // Acc_new = Acc_old + (a_in*b_in)
     output logic signed [ACC_WIDTH - 1:0] acc_out;  
 
-    logic singed [(2*DATA_WIDTH ) -1:0] product; 
+    logic signed [(2*DATA_WIDTH ) -1:0] product; 
+    logic signed [ACC_WIDTH - 1:0] product_ext;
 
     assign product = a_in * b_in;  
 
@@ -22,7 +23,7 @@ module processing_element #(parameter int DATA_WIDTH = 8, parameter int ACC_WIDT
         if(reset) begin
             a_out <= '0; 
             b_out <= '0;  
-            acc_out <= '0
+            acc_out <= '0;
         end
         else if (clear_acc & enable)begin 
             acc_out <= '0; 
