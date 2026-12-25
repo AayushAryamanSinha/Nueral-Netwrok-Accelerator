@@ -17,6 +17,7 @@ module processing_element #(parameter int DATA_WIDTH = 8, parameter int ACC_WIDT
 
     assign product = a_in * b_in;  
 
+    //sign extension
     assign product_ext = {{(ACC_WIDTH-2*DATA_WIDTH){product[2*DATA_WIDTH-1]}}, product};
 
     always @(posedge clk) begin 
