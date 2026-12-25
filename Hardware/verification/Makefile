@@ -29,6 +29,18 @@ ifeq ($(DUT),systolic_array)
 
     COMPILE_ARGS += -GSIZE=$(SIZE)
 
+endif 
+
+# Input skew verification
+ifeq ($(DUT),input_skew)
+
+    VERILOG_SOURCES = ../rtl/input_skew.sv
+
+    COCOTB_TOPLEVEL = input_skew
+    COCOTB_TEST_MODULES = test_input_skew
+
+    COMPILE_ARGS += -GSIZE=$(SIZE)
+
 endif
 
 # Waveform generation
