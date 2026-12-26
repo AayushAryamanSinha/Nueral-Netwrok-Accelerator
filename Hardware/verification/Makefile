@@ -41,6 +41,22 @@ ifeq ($(DUT),input_skew)
 
     COMPILE_ARGS += -GSIZE=$(SIZE)
 
+endif 
+
+
+# integrated matrix multiplier verification
+ifeq ($(DUT),matrix_multiplier)
+
+    VERILOG_SOURCES = ../rtl/processing_element.sv
+    VERILOG_SOURCES += ../rtl/systolic_array.sv
+    VERILOG_SOURCES += ../rtl/input_skew.sv
+    VERILOG_SOURCES += ../rtl/matrix_multiplier.sv
+
+    COCOTB_TOPLEVEL = matrix_multiplier
+    COCOTB_TEST_MODULES = test_matrix_multiplier
+
+    COMPILE_ARGS += -GSIZE=$(SIZE)
+
 endif
 
 # Waveform generation
